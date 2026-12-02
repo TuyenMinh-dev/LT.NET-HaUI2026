@@ -1,0 +1,30 @@
+﻿<Window x:Class="De3.Window2"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:De3"
+        mc:Ignorable="d"
+        Title="Don gia thanh tien cao nhat" Height="450" Width="800"
+        WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <TextBlock Grid.Row="0" Text="Danh sach don hang thanh tien cao nhat" HorizontalAlignment="Center" FontWeight="Bold" FontSize="15"/>
+        <DataGrid Grid.Row="1" x:Name="dgWindow2" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Ma don" Binding="{Binding MaDon}" Width="75"/>
+                <DataGridTextColumn Header="Ten SP" Binding="{Binding TenSP}" Width="*"/>
+                <DataGridTextColumn Header="Ngay ban" Binding="{Binding NgayBan,StringFormat={}{0:dd-MM-yyyy}}" Width="90"/>
+                <DataGridTextColumn Header="Loai khach" Binding="{Binding LoaiKhach}" Width="75"/>
+                <DataGridTextColumn Header="Danh muc" Binding="{Binding DanhMuc}" Width="100"/>
+                <DataGridTextColumn Header="SL" Binding="{Binding SoLuong}" Width="75"/>
+                <DataGridTextColumn Header="Don gia" Binding="{Binding DonGia,StringFormat={}{0:N0}}" Width="100"/>
+                <DataGridTextColumn Header="Thanh Tien" Binding="{Binding ThanhTien}" Width="110"/>
+            </DataGrid.Columns>
+
+        </DataGrid>
+    </Grid>
+</Window>
