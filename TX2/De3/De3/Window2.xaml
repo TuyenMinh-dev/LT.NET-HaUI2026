@@ -22,7 +22,7 @@
                 <DataGridTextColumn Header="Danh muc" Binding="{Binding DanhMuc}" Width="100"/>
                 <DataGridTextColumn Header="SL" Binding="{Binding SoLuong}" Width="75"/>
                 <DataGridTextColumn Header="Don gia" Binding="{Binding DonGia,StringFormat={}{0:N0}}" Width="100"/>
-                <DataGridTextColumn Header="Thanh Tien" Binding="{Binding ThanhTien}" Width="110"/>
+                <DataGridTextColumn Header="Thanh Tien" Binding="{Binding ThanhTien,StringFormat={}{0:N0} }" Width="110"/>
             </DataGrid.Columns>
 
         </DataGrid>
