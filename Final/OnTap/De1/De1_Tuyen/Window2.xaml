@@ -1,0 +1,29 @@
+﻿<Window x:Class="De1_Tuyen.Window2"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:De1_Tuyen"
+        mc:Ignorable="d"
+        Title="Window2" Height="450" Width="800" WindowStartupLocation="CenterScreen">
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="24"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <TextBlock Grid.Row="0" Text="DSSV KHOA CNTT(MA KHOA = 1)" HorizontalAlignment="Center" FontWeight="Bold" FontSize="20" Foreground="Blue">
+        </TextBlock>
+
+        <DataGrid Grid.Row="1" x:Name="dgDanhSach2"
+          AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True" >
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Ma sinh vien" Binding="{Binding MaSv}" Width="120"/>
+                <DataGridTextColumn Header="Ho ten" Binding="{ Binding HoTen}" Width="*"/>
+                <DataGridTextColumn Header="So lan XS" Binding="{Binding SoLanXs}" Width="120"/>
+                <DataGridTextColumn Header="Khoa/TT" Binding="{Binding TenKhoa}" Width="120"/>
+                <DataGridTextColumn Header="Tien thuong" Binding="{Binding TienThuong,StringFormat={}{0:N0}}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+    </Grid>
+</Window>

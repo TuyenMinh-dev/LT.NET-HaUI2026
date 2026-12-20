@@ -86,7 +86,7 @@ namespace SrcDe3
         public static double NhapSoThuc()
         {
             double kq;
-            while(!double.TryParse(Console.ReadLine(),out kq) || kq<0)
+            while(!double.TryParse(Console.ReadLine(),out kq) || kq <= 0)
             {
                 Console.WriteLine("Vui long nhap vao mot so thuc khong am!");
             }return kq;
@@ -94,7 +94,7 @@ namespace SrcDe3
         public static int NhapSoNguyen()
         {
             int kq;
-            while (!int.TryParse(Console.ReadLine(), out kq) || kq < 0)
+            while (!int.TryParse(Console.ReadLine(), out kq) || kq <= 0)
             {
                 Console.WriteLine("Vui long nhap vao mot so nguyen khong am!");
             }
