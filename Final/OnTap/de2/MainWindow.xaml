@@ -1,0 +1,88 @@
+﻿<Window x:Class="de2.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:de2"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800"
+        WindowStartupLocation="CenterScreen" Loaded="Window_Loaded">
+    <Window.Resources>
+        <Style TargetType="TextBox">
+            <Setter Property="Foreground" Value="Blue"/>
+            <Setter Property="FontFamily" Value="Times New Roman"/>
+        </Style>
+        <Style x:Key="StyleHeader" TargetType="DataGridColumnHeader">
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        </Style>
+        <Style x:Key="VienPhiStyle" TargetType="TextBlock">
+            <Setter Property="TextAlignment" Value="Right"/>
+            <Setter Property="FontStyle" Value="Italic"/>
+            <Setter Property="Foreground" Value="Red"/>
+        </Style>
+        <Style x:Key="BtnElip" TargetType="Button">
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="YellowGreen" CornerRadius="18">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid Grid.Row="0" Margin="10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="34"/>
+                <RowDefinition Height="34"/>
+                <RowDefinition Height="34"/>
+                <RowDefinition Height="34"/>
+                <RowDefinition Height="34"/>
+            </Grid.RowDefinitions>
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="150"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Label Grid.Row="0" Grid.Column="0" Content="Ma benh nhan:" VerticalAlignment="Center" FontWeight="Bold"></Label>
+            <Label Grid.Row="1" Grid.Column="0" Content="Ho ten:" VerticalAlignment="Center" FontWeight="Bold"></Label>
+            <Label Grid.Row="2" Grid.Column="0" Content="Dia chi:" VerticalAlignment="Center" FontWeight="Bold"></Label>
+            <Label Grid.Row="3" Grid.Column="0" Content="So ngay nam vien:" VerticalAlignment="Center" FontWeight="Bold"></Label>
+            <Label Grid.Row="4" Grid.Column="0" Content="Khoa kham:" VerticalAlignment="Center" FontWeight="Bold"></Label>
+
+            <TextBox x:Name="txtMaBN"  Grid.Row="0" Grid.Column="1" Margin="15,5,15,5"/>
+            <TextBox x:Name="txtHoTen"  Grid.Row="1" Grid.Column="1" Margin="15,5,15,5"/>
+            <TextBox x:Name="txtDiaChi"  Grid.Row="2" Grid.Column="1" Margin="15,5,15,5"/>
+            <TextBox x:Name="txtSoNgayNamVien"  Grid.Row="3" Grid.Column="1" Margin="15,5,15,5"/>
+            <ComboBox x:Name="cbKhoa" Grid.Row="4" Grid.Column="1" Margin="15,5,15,5"/>
+        </Grid>
+
+        <DataGrid Grid.Row="1" x:Name="dgDanhSach" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True" SelectionChanged="dgDanhSach_SelectionChanged" ColumnHeaderStyle="{StaticResource StyleHeader}">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Ma benh nhan" Binding="{Binding Mabn}" Width="110"/>
+                <DataGridTextColumn Header="Ho ten" Binding="{Binding Hoten}" Width="*"/>
+                <DataGridTextColumn Header="Ma khoa" Binding="{Binding Makhoa}" Width="75"/>
+                <DataGridTextColumn Header="Dia chi" Binding="{Binding Diachi}" Width="110"/>
+                <DataGridTextColumn Header="So ngay nam vien" Binding="{Binding SongayNv}" Width="120"/>
+                <DataGridTextColumn Header="Vien phi" Binding="{Binding VienPhi, StringFormat={}{0:N0}}" Width="75" ElementStyle="{StaticResource VienPhiStyle}"/>
+            </DataGrid.Columns>
+        </DataGrid>
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="20,15,20,5">
+            <Button x:Name="btnThem" Content="Them"  Margin="0,0,10,0" Click="btnThem_Click" Height="25" Width="60" Style="{StaticResource BtnElip}"/>
+            <Button x:Name="btnSua" Content="Sua" Margin="0,0,10,0" Click="btnSua_Click"  Height="25" Width="60" Style="{StaticResource BtnElip}"/>
+            <Button x:Name="btnXoa" Content="Xoa" Margin="0,0,10,0" Click="btnXoa_Click"  Height="25" Width="60" Style="{StaticResource BtnElip}"/>
+            <Button x:Name="btnTK" Content="Thong ke" Margin="0,0,10,0" Click="btnTK_Click"  Height="25" Width="60" Style="{StaticResource BtnElip}"/>
+        </StackPanel>
+    </Grid>
+</Window>
+    
